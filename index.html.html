@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>閱讀小偵探：尋找說明文密碼（四年級中文科）</title>
+    <!-- 引入 Tailwind CSS 進行排版與響應式設計 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts 繁體中文字體 (Noto Sans TC) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- 引入 FontAwesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入 Tone.js 製作互動音效 (無需外部音檔) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        /* 設定全站繁體中文主字體與暖黃卡通偵探手帳背景 */
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #FEF9E7;
+            background-image: 
+                radial-gradient(#FDE68A 2px, transparent 2px),
+                radial-gradient(#BAE6FD 2px, #FEF9E7 2px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            color: #1E293B;
+            user-select: none;
+        }
+
+        /* 偵探筆記本橫線紋理（用於完整段落顯示區） */
+        .notebook-paper {
+            background-color: #FFFDF7;
+            background-image: linear-gradient(#E2E8F0 1px, transparent 1px);
+            background-size: 100% 2.35rem;
+            line-height: 2.35rem;
+            border-left: 5px solid #F87171;
+        }
+
+        /* 卡通立體卡片 */
+        .cartoon-card {
+            background: #FFFFFF;
+            border-radius: 1.75rem;
+            border: 4px solid #334155;
+            box-shadow: 0 8px 0 #334155;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* 檔案夾標籤立體效果 */
+        .folder-tab {
+            border: 3px solid #334155;
+            border-bottom: none;
+            border-radius: 1rem 1rem 0 0;
+        }
+
+        /* 句子選項按鈕（卡通卡片風） */
+        .sentence-option {
+            background: #FFFFFF;
+            border: 3px solid #94A3B8;
+            box-shadow: 0 4px 0 #94A3B8;
+            border-radius: 1.15rem;
+            transition: all 0.18s ease;
+            cursor: pointer;
+        }
+        .sentence-option:hover:not(:disabled) {
+            transform: translateY(-3px);
+            border-color: #0284C7;
+            box-shadow: 0 7px 0 #0284C7;
+            background-color: #F0F9FF;
+        }
+        .sentence-option:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #0284C7;
+        }
+
+        /* 詞語泡泡按鈕（步驟二） */
+        .word-chip {
+            background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 100%);
+            border: 3px solid #0284C7;
+            box-shadow: 0 5px 0 #0369A1;
+            border-radius: 1.25rem;
+            transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+        .word-chip:hover:not(:disabled) {
+            transform: translateY(-4px) scale(1.04);
+            background: linear-gradient(180deg, #FEF08A 0%, #FDE047 100%);
+            border-color: #CA8A04;
+            box-shadow: 0 7px 0 #A16207;
+        }
+        .word-chip:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #0369A1;
+        }
+
+        /* 卡通立體主按鈕 */
+        .btn-cartoon-green {
+            background: linear-gradient(180deg, #4ADE80 0%, #22C55E 100%);
+            border: 3px solid #14532D;
+            box-shadow: 0 5px 0 #14532D;
+            color: #052E16;
+            transition: all 0.15s ease;
+        }
+        .btn-cartoon-green:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 7px 0 #14532D;
+        }
+        .btn-cartoon-green:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #14532D;
+        }
+
+        .btn-cartoon-yellow {
+            background: linear-gradient(180deg, #FDE047 0%, #FACC15 100%);
+            border: 3px solid #713F12;
+            box-shadow: 0 5px 0 #713F12;
+            color: #422006;
+            transition: all 0.15s ease;
+        }
+        .btn-cartoon-yellow:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 7px 0 #713F12;
+        }
+        .btn-cartoon-yellow:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #713F12;
+        }
+
+        .btn-cartoon-blue {
+            background: linear-gradient(180deg, #38BDF8 0%, #0EA5E9 100%);
+            border: 3px solid #0C4A6E;
+            box-shadow: 0 5px 0 #0C4A6E;
+            color: #FFFFFF;
+            transition: all 0.15s ease;
+        }
+        .btn-cartoon-blue:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 7px 0 #0C4A6E;
+        }
+        .btn-cartoon-blue:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #0C4A6E;
+        }
+
+        /* 錯誤搖晃與答對彈跳動畫 */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+            border-color: #DC2626 !important;
+            box-shadow: 0 4px 0 #DC2626 !important;
+            background-color: #FEF2F2 !important;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0.7; }
+            60% { transform: scale(1.03); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatSlow 3.2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- 頂部卡通偵探橫幅列 -->
+    <header class="bg-sky-600 text-white border-b-4 border-slate-800 sticky top-0 z-30 shadow-md">
+        <div class="max-w-4xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            
+            <!-- 卡通徽章與標題 -->
+            <div class="flex items-center gap-3">
+                <!-- 內嵌卡通偵探帽與放大鏡 SVG 徽章 -->
+                <div class="w-12 h-12 bg-amber-300 rounded-2xl border-3 border-slate-800 flex items-center justify-center shadow-sm shrink-0">
+                    <svg viewBox="0 0 64 64" class="w-9 h-9">
+                        <!-- 偵探帽 -->
+                        <ellipse cx="32" cy="24" rx="24" ry="6" fill="#92400E" stroke="#1E293B" stroke-width="3"/>
+                        <path d="M16 24 C16 12, 48 12, 48 24 Z" fill="#B45309" stroke="#1E293B" stroke-width="3"/>
+                        <rect x="17" y="20" width="30" height="4" fill="#FBBF24"/>
+                        <!-- 放大鏡 -->
+                        <circle cx="36" cy="40" r="11" fill="#BAE6FD" stroke="#1E293B" stroke-width="3.5"/>
+                        <path d="M32 36 A5 5 0 0 1 39 35" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                        <line x1="27" y1="48" x2="18" y2="57" stroke="#78350F" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="27" y1="48" x2="18" y2="57" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-black text-base sm:text-xl tracking-wide drop-shadow-sm">閱讀小偵探：尋找說明文密碼</h1>
+                    </div>
+                    <p class="text-xs text-sky-100 font-medium">四年級中文科・說明文閱讀訓練</p>
+                </div>
+            </div>
+
+            <!-- 遊戲進行時的即時儀表板 -->
+            <div id="hud-bar" class="hidden flex items-center gap-2.5 sm:gap-4 bg-slate-800/90 px-3.5 py-1.5 rounded-2xl border-2 border-amber-300 text-xs sm:text-sm">
+                <div class="flex items-center gap-1" title="目前關卡">
+                    <span class="text-amber-300 font-bold">🚩 關卡</span>
+                    <span id="hud-level" class="font-black text-white bg-emerald-600 px-2 py-0.5 rounded-lg">1 / 5</span>
+                </div>
+                <div class="flex items-center gap-1" title="完成時間">
+                    <span class="text-sky-300 font-bold">⏱️ 時間</span>
+                    <span id="hud-timer" class="font-black text-white tabular-nums">0秒</span>
+                </div>
+                <div class="flex items-center gap-1" title="錯誤次數">
+                    <span class="text-rose-300 font-bold">❌ 錯誤</span>
+                    <span id="hud-errors" class="font-black text-rose-300 tabular-nums">0</span>
+                </div>
+            </div>
+
+            <!-- 秘笈按鈕與音效開關 -->
+            <div class="flex items-center gap-2">
+                <button onclick="toggleTipsModal(true)" class="bg-amber-300 hover:bg-amber-200 text-slate-900 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black flex items-center gap-1.5 border-2 border-slate-800 shadow-sm transition">
+                    <i class="fa-solid fa-book-bookmark text-amber-700"></i>
+                    <span>偵探秘笈</span>
+                </button>
+                <button id="sound-toggle" onclick="toggleSound()" class="bg-sky-700 hover:bg-sky-800 text-white w-9 h-9 rounded-xl flex items-center justify-center border-2 border-slate-800 transition" title="開啟/關閉音效">
+                    <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主遊戲舞台區 -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-7 flex flex-col justify-center">
+
+        <!-- 畫面 1：歡迎與任務說明畫面 -->
+        <section id="screen-start" class="cartoon-card p-6 sm:p-9 text-center space-y-6 relative overflow-hidden">
+            <!-- 背景裝飾指紋與足跡 SVG -->
+            <div class="hidden sm:block absolute top-4 left-6 text-amber-200/70 text-5xl -rotate-12 pointer-events-none">
+                <i class="fa-solid fa-shoe-prints"></i>
+            </div>
+            <div class="hidden sm:block absolute bottom-6 right-8 text-sky-200/70 text-6xl rotate-12 pointer-events-none">
+                <i class="fa-solid fa-fingerprint"></i>
+            </div>
+
+            <!-- 卡通小偵探歡迎角色插圖 -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-5 max-w-2xl mx-auto">
+                <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 animate-float">
+                    <!-- 可愛卡通小偵探 SVG -->
+                    <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+                        <!-- 披風 -->
+                        <path d="M30 85 Q60 72 90 85 L98 112 L22 112 Z" fill="#0284C7" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                        <!-- 領結 -->
+                        <polygon points="60,84 48,78 48,90" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+                        <polygon points="60,84 72,78 72,90" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+                        <circle cx="60" cy="84" r="4" fill="#EF4444" stroke="#1E293B" stroke-width="2"/>
+                        <!-- 臉蛋 -->
+                        <circle cx="60" cy="56" r="24" fill="#FDE68A" stroke="#1E293B" stroke-width="3.5"/>
+                        <!-- 腮紅 -->
+                        <ellipse cx="45" cy="61" rx="4" ry="2.5" fill="#FCA5A5"/>
+                        <ellipse cx="75" cy="61" rx="4" ry="2.5" fill="#FCA5A5"/>
+                        <!-- 眼睛與微笑 -->
+                        <circle cx="51" cy="54" r="3" fill="#1E293B"/>
+                        <circle cx="52" cy="53" r="1" fill="#FFFFFF"/>
+                        <circle cx="69" cy="54" r="3" fill="#1E293B"/>
+                        <circle cx="70" cy="53" r="1" fill="#FFFFFF"/>
+                        <path d="M54 63 Q60 69 66 63" stroke="#1E293B" stroke-width="3" stroke-linecap="round" fill="none"/>
+                        <!-- 偵探獵鹿帽 -->
+                        <ellipse cx="60" cy="36" rx="34" ry="8" fill="#D97706" stroke="#1E293B" stroke-width="3.5"/>
+                        <path d="M36 36 C36 16, 84 16, 84 36 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="3.5"/>
+                        <rect x="37" y="30" width="46" height="5" fill="#1E293B"/>
+                        <!-- 手持大放大鏡 -->
+                        <circle cx="94" cy="74" r="15" fill="#E0F2FE" stroke="#1E293B" stroke-width="3.5"/>
+                        <path d="M88 68 A7 7 0 0 1 98 67" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/>
+                        <line x1="83" y1="85" x2="72" y2="98" stroke="#92400E" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="83" y1="85" x2="72" y2="98" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div class="text-center sm:text-left space-y-2">
+                    <span class="inline-block bg-emerald-100 text-emerald-900 px-3.5 py-1 rounded-full font-black text-xs sm:text-sm border-2 border-emerald-600">
+                        🔍 偵探訓練營・四年級專區
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-800 leading-snug">
+                        歡迎加入「閱讀小偵探社」！
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
+                        各位小偵探，每段說明文都藏著兩個重要密碼：<strong>「中心句」</strong>（概括全段重點的句子）和<strong>「主要說明對象」</strong>（段落介紹的主角）。快來接受 5 個由淺入深的破案挑戰吧！
+                    </p>
+                </div>
+            </div>
+
+            <!-- 破案步驟說明卡 -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto text-left">
+                <div class="bg-amber-50 border-3 border-amber-400 rounded-2xl p-4 flex items-start gap-3">
+                    <span class="bg-amber-400 text-slate-900 font-black w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border-2 border-slate-800">1</span>
+                    <div>
+                        <h3 class="font-black text-amber-950 text-sm sm:text-base">閱讀完整檔案</h3>
+                        <p class="text-xs sm:text-sm text-amber-900/80 mt-0.5">先細心閱讀上方整段文字，掌握段落大意。</p>
+                    </div>
+                </div>
+                <div class="bg-emerald-50 border-3 border-emerald-400 rounded-2xl p-4 flex items-start gap-3">
+                    <span class="bg-emerald-400 text-slate-900 font-black w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border-2 border-slate-800">2</span>
+                    <div>
+                        <h3 class="font-black text-emerald-950 text-sm sm:text-base">鎖定「中心句」</h3>
+                        <p class="text-xs sm:text-sm text-emerald-900/80 mt-0.5">留意<strong>段首</strong>或<strong>段末</strong>，點選概括全段的句子。</p>
+                    </div>
+                </div>
+                <div class="bg-sky-50 border-3 border-sky-400 rounded-2xl p-4 flex items-start gap-3">
+                    <span class="bg-sky-400 text-white font-black w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border-2 border-slate-800">3</span>
+                    <div>
+                        <h3 class="font-black text-sky-950 text-sm sm:text-base">找出「說明對象」</h3>
+                        <p class="text-xs sm:text-sm text-sky-900/80 mt-0.5">從中心句中，點選出這段文字介紹的主角。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 開始與排行榜按鈕 -->
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="startGame()" class="btn-cartoon-green font-black text-lg sm:text-xl px-9 py-4 rounded-2xl w-full sm:w-auto flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>出發破案（共 5 關）</span>
+                </button>
+                <button onclick="showLeaderboardOnly()" class="btn-cartoon-yellow font-black text-base sm:text-lg px-6 py-4 rounded-2xl w-full sm:w-auto flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-trophy text-amber-700"></i>
+                    <span>小偵探龍虎榜</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 畫面 2：闖關遊戲進行區（上下兩區清楚劃分） -->
+        <section id="screen-game" class="hidden space-y-5">
+            
+            <!-- 卡通關卡進度條 -->
+            <div class="bg-white p-2.5 rounded-2xl border-3 border-slate-800 shadow-sm flex items-center gap-3">
+                <span class="text-xs sm:text-sm font-black text-slate-700 shrink-0 pl-1">破案進度：</span>
+                <div class="w-full bg-slate-200 h-4 rounded-full overflow-hidden border-2 border-slate-800">
+                    <div id="progress-bar" class="bg-gradient-to-r from-emerald-400 to-sky-400 h-full transition-all duration-500" style="width: 20%;"></div>
+                </div>
+                <span id="progress-text" class="text-xs sm:text-sm font-black text-sky-700 shrink-0 pr-1">1/5</span>
+            </div>
+
+            <!-- 【上方區域】：線索檔案夾（完整段落顯示區） -->
+            <div>
+                <!-- 檔案夾頂部凸起標籤 -->
+                <div class="flex items-end justify-between px-2">
+                    <div class="folder-tab bg-amber-300 px-4 py-1.5 flex items-center gap-2 font-black text-slate-900 text-sm sm:text-base">
+                        <i class="fa-solid fa-folder-open text-amber-800"></i>
+                        <span>線索檔案夾（完整段落）</span>
+                    </div>
+                    <div class="flex items-center gap-2 pb-1.5">
+                        <span id="q-difficulty" class="bg-white border-2 border-slate-800 text-slate-800 text-xs font-black px-2.5 py-0.5 rounded-full">
+                            ⭐ 難度：入門（約45字）
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 檔案夾主體（完整呈現整段文字，首行空兩格） -->
+                <div class="cartoon-card rounded-tl-none p-5 sm:p-7 bg-amber-50/40 relative">
+                    <div class="flex items-center justify-between mb-2">
+                        <span id="q-topic" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-black text-sky-800 bg-sky-100 px-3 py-1 rounded-xl border border-sky-300">
+                            <i class="fa-solid fa-tag"></i> 主題：文字的奧秘
+                        </span>
+                        <span class="text-xs text-slate-500 font-bold hidden sm:inline">
+                            💡 請先整體閱讀整段文字，再於下方推理作答
+                        </span>
+                    </div>
+
+                    <!-- 完整段落筆記本展示框 -->
+                    <div class="notebook-paper rounded-2xl p-4 sm:px-6 sm:py-4 border-2 border-slate-300 shadow-inner">
+                        <p id="full-paragraph-text" class="text-lg sm:text-xl font-bold text-slate-800 tracking-wide" style="text-indent: 2em;">
+                            <!-- 由 JS 填入完整段落 -->
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 【下方區域】：偵探推理區（分拆句子作答與詞語泡泡區） -->
+            <div class="cartoon-card p-5 sm:p-7 space-y-5 bg-white">
+                
+                <!-- 推理區標題與雙步驟徽章 -->
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-slate-200 pb-3.5">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-sky-500 text-white w-8 h-8 rounded-xl flex items-center justify-center border-2 border-slate-800 shadow-sm">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </span>
+                        <h3 class="font-black text-lg sm:text-xl text-slate-800">偵探推理區</h3>
+                    </div>
+
+                    <!-- 步驟狀態徽章 -->
+                    <div class="flex items-center gap-2 text-xs sm:text-sm font-black">
+                        <span id="step1-pill" class="px-3 py-1 rounded-xl bg-emerald-400 text-slate-900 border-2 border-slate-800 shadow-sm">
+                            第一步：選中心句
+                        </span>
+                        <i class="fa-solid fa-arrow-right text-slate-400"></i>
+                        <span id="step2-pill" class="px-3 py-1 rounded-xl bg-slate-100 text-slate-400 border-2 border-slate-200">
+                            第二步：找說明對象
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 第一步：將上方段落分拆成獨立句子選項 -->
+                <div id="step1-area" class="space-y-3">
+                    <p class="text-emerald-900 font-bold text-base sm:text-lg flex items-center gap-2">
+                        <span class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-lg text-sm font-black border border-emerald-400">任務 1</span>
+                        <span>上方段落已分拆成以下句子，請點選出概括全段重點的「中心句」：</span>
+                    </p>
+
+                    <div id="sentences-container" class="space-y-3">
+                        <!-- 由 JS 動態生成分拆句子按鈕 -->
+                    </div>
+                </div>
+
+                <!-- 第二步：鎖定中心句後，放大顯示並拆分成詞語方塊 -->
+                <div id="step2-area" class="hidden space-y-4 pt-4 border-t-3 border-dashed border-sky-300 animate-pop">
+                    <div class="bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-3.5 flex flex-wrap items-center gap-2">
+                        <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-1 rounded-lg">已鎖定中心句</span>
+                        <span id="locked-central-sentence" class="font-black text-emerald-950 text-base sm:text-lg"></span>
+                    </div>
+
+                    <p class="text-sky-950 font-bold text-base sm:text-lg flex items-center gap-2">
+                        <span class="bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-lg text-sm font-black border border-sky-400">任務 2</span>
+                        <span>請從這句「中心句」的詞語方塊中，點選出「主要說明對象」：</span>
+                    </p>
+
+                    <div id="words-container" class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 bg-sky-50/80 p-5 rounded-2xl border-3 border-sky-300">
+                        <!-- 由 JS 動態生成詞語泡泡按鈕 -->
+                    </div>
+                </div>
+
+                <!-- 可愛小偵探「推理小錦囊」與即時回饋框 -->
+                <div id="feedback-box" class="hidden rounded-2xl p-4 sm:p-5 border-3 flex flex-col sm:flex-row items-start sm:items-center gap-4 animate-pop">
+                    <!-- 小偵探頭像圖示 -->
+                    <div id="feedback-avatar" class="w-14 h-14 rounded-2xl border-2 border-slate-800 flex items-center justify-center text-2xl shrink-0 shadow-sm">
+                    </div>
+
+                    <div class="space-y-1 flex-grow">
+                        <h4 id="feedback-title" class="font-black text-base sm:text-lg"></h4>
+                        <p id="feedback-text" class="text-sm sm:text-base font-medium leading-relaxed"></p>
+                    </div>
+
+                    <!-- 過關後的「下一關」按鈕 -->
+                    <button id="next-level-btn" onclick="nextLevel()" class="hidden btn-cartoon-green font-black px-5 py-3 rounded-xl shrink-0 w-full sm:w-auto flex items-center justify-center gap-2 text-base">
+                        <span>下一關</span>
+                        <i class="fa-solid fa-circle-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 畫面 3：通關結算與輸入姓名區 -->
+        <section id="screen-result" class="hidden cartoon-card p-6 sm:p-10 text-center space-y-6 animate-pop">
+            <!-- 卡通金獎盃徽章 -->
+            <div class="w-24 h-24 bg-amber-300 text-amber-900 rounded-full flex items-center justify-center text-5xl mx-auto border-4 border-slate-800 shadow-md animate-float">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+
+            <div class="space-y-2">
+                <span id="grade-badge" class="inline-block bg-emerald-300 text-slate-900 font-black px-4 py-1 rounded-full text-sm border-2 border-slate-800">
+                    破案評級：神級小偵探（甲級）
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-800">太厲害了！5 關全破！</h2>
+                <p id="teacher-comment" class="text-sky-800 font-bold text-base sm:text-lg max-w-xl mx-auto">
+                    你已經完全掌握尋找說明文中心句與說明對象的秘訣！
+                </p>
+            </div>
+
+            <!-- 成績數據展示 -->
+            <div class="grid grid-cols-2 gap-4 max-w-md mx-auto">
+                <div class="bg-sky-100 border-3 border-slate-800 p-4 rounded-2xl shadow-sm">
+                    <div class="text-xs sm:text-sm text-sky-900 font-black mb-1">⏱️ 總完成時間</div>
+                    <div id="final-time" class="text-2xl sm:text-3xl font-black text-sky-950">0 秒</div>
+                </div>
+                <div class="bg-rose-100 border-3 border-slate-800 p-4 rounded-2xl shadow-sm">
+                    <div class="text-xs sm:text-sm text-rose-900 font-black mb-1">❌ 總錯誤次數</div>
+                    <div id="final-errors" class="text-2xl sm:text-3xl font-black text-rose-950">0 次</div>
+                </div>
+            </div>
+
+            <!-- 輸入班別及學生姓名表單 -->
+            <div class="bg-amber-50 border-3 border-slate-800 rounded-2xl p-5 max-w-md mx-auto space-y-4">
+                <div class="grid grid-cols-3 gap-3 text-left">
+                    <div class="col-span-1">
+                        <label for="player-class" class="block font-black text-slate-800 text-xs sm:text-sm mb-1">
+                            班別（選填）
+                        </label>
+                        <input type="text" id="player-class" maxlength="6" placeholder="如：4A" 
+                            class="w-full px-3 py-3 rounded-xl border-3 border-slate-800 focus:border-sky-500 focus:outline-none text-center font-black text-base bg-white">
+                    </div>
+                    <div class="col-span-2">
+                        <label for="player-name" class="block font-black text-slate-800 text-xs sm:text-sm mb-1">
+                            偵探姓名（必填）
+                        </label>
+                        <input type="text" id="player-name" maxlength="12" placeholder="請輸入你的姓名" 
+                            class="w-full px-3 py-3 rounded-xl border-3 border-slate-800 focus:border-sky-500 focus:outline-none text-center font-black text-base bg-white">
+                    </div>
+                </div>
+
+                <p id="name-error" class="hidden text-rose-600 text-sm font-black bg-rose-100 py-1.5 px-3 rounded-xl border border-rose-400">
+                    <i class="fa-solid fa-triangle-exclamation mr-1"></i>小偵探，請先輸入你的姓名再登記喔！
+                </p>
+
+                <button onclick="submitScore()" class="btn-cartoon-blue font-black text-lg w-full py-3.5 rounded-xl flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-ranking-star"></i>
+                    <span>登記成績並查看龍虎榜</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 畫面 4：小偵探龍虎榜（排行榜） -->
+        <section id="screen-leaderboard" class="hidden cartoon-card p-5 sm:p-8 space-y-6 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b-3 border-slate-200 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-amber-300 text-slate-900 w-12 h-12 rounded-2xl border-3 border-slate-800 flex items-center justify-center text-2xl shadow-sm shrink-0">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-800">四年級「小偵探龍虎榜」</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 font-bold">排名規則：錯誤次數越少排名越高；錯誤相同則時間越短越高</p>
+                    </div>
+                </div>
+                <button onclick="resetToStart()" class="btn-cartoon-green font-black px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm sm:text-base">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>重新挑戰</span>
+                </button>
+            </div>
+
+            <!-- 排行榜表格 -->
+            <div class="overflow-x-auto rounded-2xl border-3 border-slate-800">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-sky-600 text-white text-sm sm:text-base border-b-3 border-slate-800">
+                            <th class="py-3 px-3 sm:px-4 text-center w-20 font-black">名次</th>
+                            <th class="py-3 px-3 sm:px-4 font-black">小偵探</th>
+                            <th class="py-3 px-3 sm:px-4 text-center font-black">錯誤次數</th>
+                            <th class="py-3 px-3 sm:px-4 text-center font-black">完成時間</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body" class="divide-y-2 divide-slate-200 text-sm sm:text-base font-bold">
+                        <!-- 由 JS 動態生成排行榜列 -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾教學標示 -->
+    <footer class="text-center py-3 text-xs text-slate-600 font-bold">
+        香港小學四年級中文科互動教材・《閱讀小偵探：尋找說明文密碼》
+    </footer>
+
+    <!-- 偵探秘笈小貼士彈窗 (Modal) -->
+    <div id="tips-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 border-4 border-slate-800 shadow-2xl space-y-5 relative animate-pop">
+            <div class="flex items-center justify-between border-b-2 border-slate-200 pb-3">
+                <h3 class="text-xl font-black text-slate-800 flex items-center gap-2">
+                    <span class="bg-amber-300 w-9 h-9 rounded-xl border-2 border-slate-800 flex items-center justify-center text-lg">💡</span>
+                    <span>小偵探破案秘笈</span>
+                </h3>
+                <button onclick="toggleTipsModal(false)" class="text-slate-400 hover:text-slate-700 text-2xl">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed font-medium">
+                <div class="bg-emerald-50 p-4 rounded-2xl border-3 border-emerald-400">
+                    <h4 class="font-black text-emerald-950 mb-1.5 text-base">🔍 秘訣一：怎樣找出「中心句」？</h4>
+                    <p>中心句是能<strong>概括整段主要意思</strong>的句子。初學說明文時，中心句通常出現在兩個地方：</p>
+                    <ul class="list-disc list-inside mt-2 text-xs sm:text-sm text-emerald-900 space-y-1.5 font-bold">
+                        <li><strong>段首（第一句）：</strong>開門見山點出重點，後面用「例如」、「牠們會……」舉例說明。</li>
+                        <li><strong>段末（最後一句）：</strong>先列出多個例子或特點，最後用<strong>「因此」</strong>、<strong>「由此可見」</strong>作總結！</li>
+                    </ul>
+                </div>
+
+                <div class="bg-sky-50 p-4 rounded-2xl border-3 border-sky-400">
+                    <h4 class="font-black text-sky-950 mb-1.5 text-base">🎯 秘訣二：怎樣找出「主要說明對象」？</h4>
+                    <p>主要說明對象就是這段文字<strong>正在介紹的主角（事物）</strong>。只要問自己：「這句話主要在說誰？」就能在中心句裡找到它！</p>
+                </div>
+            </div>
+
+            <button onclick="toggleTipsModal(false)" class="btn-cartoon-green font-black w-full py-3 rounded-xl text-base">
+                明白了，繼續破案！
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * 題庫資料設計（嚴格按照教學要求：由淺入深、字數遞增、僅限段首或段末中心句）
+         * 第1關（短段落，約45字，段首中心句）：會意字
+         * 第2關（較短段落，約65字，段首中心句）：變色龍
+         * 第3關（中等段落，約85字，段末中心句）：仙人掌
+         * 第4關（較長段落，約105字，段首中心句）：趙州橋
+         * 第5關（長段落，約130字，段末中心句）：太陽能
+         */
+        const QUESTIONS = [
+            {
+                id: 1,
+                difficulty: "⭐ 難度：第1關・入門（約45字）",
+                topic: "文字的奧秘（段首中心句）",
+                fullText: "會意字由兩個或以上的象形字合成。例如：「人」和「木」合成「休」，就是指人靠在樹底下休息的意思。",
+                sentences: [
+                    "會意字由兩個或以上的象形字合成。",
+                    "例如：「人」和「木」合成「休」，就是指人靠在樹底下休息的意思。"
+                ],
+                correctSentenceIndex: 0,
+                hintSentence: "推理小錦囊：留意第二句開頭有「例如」一詞，它是用來舉例解釋的細節，並不是概括全段的中心句喔！請再看看段首第一句。",
+                wordChunks: ["會意字", "由兩個或以上的", "象形字", "合成。"],
+                correctWordIndex: 0,
+                hintSubject: "推理小錦囊：想一想，這一句主要在向我們介紹哪一種造字方法呢？",
+                explanation: "第一句（段首）直接點出「會意字」的構成方法，第二句用「休」字舉例說明，所以中心句在段首，主要說明對象是「會意字」。"
+            },
+            {
+                id: 2,
+                difficulty: "⭐⭐ 難度：第2關・初級（約65字）",
+                topic: "奇妙的動物（段首中心句）",
+                fullText: "變色龍是一種會隨著環境改變身體顏色的動物。當牠們在綠葉間休息時，皮膚會變成翠綠色；遇到危險時，體色又會迅速變得深沉，用來躲避敵人。",
+                sentences: [
+                    "變色龍是一種會隨著環境改變身體顏色的動物。",
+                    "當牠們在綠葉間休息時，皮膚會變成翠綠色；",
+                    "遇到危險時，體色又會迅速變得深沉，用來躲避敵人。"
+                ],
+                correctSentenceIndex: 0,
+                hintSentence: "推理小錦囊：後面兩句分別舉出變色龍在「休息時」和「遇到危險時」的顏色變化，哪一句能總括這兩種情況呢？",
+                wordChunks: ["變色龍", "是一種", "會隨著環境", "改變身體顏色的動物。"],
+                correctWordIndex: 0,
+                hintSubject: "推理小錦囊：問問自己，整段文字都在介紹哪一種動物的本領？",
+                explanation: "第一句（段首）概括說明「變色龍」會隨環境變色，後面兩句具體描述牠在不同情況下的顏色變化，所以主要說明對象是「變色龍」。"
+            },
+            {
+                id: 3,
+                difficulty: "⭐⭐⭐ 難度：第3關・進階（約85字）",
+                topic: "沙漠的植物（段末中心句）",
+                fullText: "仙人掌的葉子退化成了尖尖的針刺，能大大減少水分蒸發。牠們肥厚多汁的莖部還能儲存大量水分，而長長的根部則可以深入地下吸收水源。因此，仙人掌是最適合在乾燥沙漠中生存的植物。",
+                sentences: [
+                    "仙人掌的葉子退化成了尖尖的針刺，能大大減少水分蒸發。",
+                    "牠們肥厚多汁的莖部還能儲存大量水分，而長長的根部則可以深入地下吸收水源。",
+                    "因此，仙人掌是最適合在乾燥沙漠中生存的植物。"
+                ],
+                correctSentenceIndex: 2,
+                hintSentence: "推理小錦囊：前兩句分別介紹了仙人掌的「葉子」、「莖部」和「根部」特點。留意最後一句開頭的關聯詞「因此」，它正在作全段總結呢！",
+                wordChunks: ["因此，", "仙人掌", "是最適合在乾燥沙漠中", "生存的植物。"],
+                correctWordIndex: 1,
+                hintSubject: "推理小錦囊：「因此」是總結關聯詞，後面哪一個詞語才是這段文字介紹的主角？",
+                explanation: "這段採用「先分述、後總結」的寫法，段末最後一句用「因此」總結出「仙人掌」最適合在沙漠生存。"
+            },
+            {
+                id: 4,
+                difficulty: "⭐⭐⭐⭐ 難度：第4關・挑戰（約105字）",
+                topic: "古代建築智慧（段首中心句）",
+                fullText: "趙州橋是一座設計非常巧妙的古代石拱橋。它的橋身沒有橋墩，只有一個橫跨河面的大拱，方便船隻通行。此外，大拱的兩肩上還各有兩個小拱，既能減輕橋身的重量，又能在發大水時增加排洪量，使大橋更加堅固耐用。",
+                sentences: [
+                    "趙州橋是一座設計非常巧妙的古代石拱橋。",
+                    "它的橋身沒有橋墩，只有一個橫跨河面的大拱，方便船隻通行。",
+                    "此外，大拱的兩肩上還各有兩個小拱，既能減輕橋身的重量，又能在發大水時增加排洪量，使大橋更加堅固耐用。"
+                ],
+                correctSentenceIndex: 0,
+                hintSentence: "推理小錦囊：第二、三句具體解釋了「大拱」和「小拱」的作用，這些都是用來證明它設計巧妙的細節！哪一句才是概括全段的中心句？",
+                wordChunks: ["趙州橋", "是一座", "設計非常巧妙的", "古代石拱橋。"],
+                correctWordIndex: 0,
+                hintSubject: "推理小錦囊：整段文字都在介紹哪一座著名的古代石拱橋？",
+                explanation: "第一句（段首）總說「趙州橋」設計巧妙，接著具體說明大拱與小拱的結構優點，主要說明對象是「趙州橋」。"
+            },
+            {
+                id: 5,
+                difficulty: "⭐⭐⭐⭐⭐ 難度：第5關・終極（約130字）",
+                topic: "綠色環保科技（段末中心句）",
+                fullText: "太陽能發電不會排放任何廢氣或煙塵，不會污染我們呼吸的空氣。只要有陽光照射的地方，我們就可以利用太陽能板收集能量，用來發電或加熱食水，而且太陽的光和熱每天都會源源不絕地送到地球。由此可見，太陽能是一種既清潔又取之不盡的理想能源。",
+                sentences: [
+                    "太陽能發電不會排放任何廢氣或煙塵，不會污染我們呼吸的空氣。",
+                    "只要有陽光照射的地方，我們就可以利用太陽能板收集能量，用來發電或加熱食水，而且太陽的光和熱每天都會源源不絕地送到地球。",
+                    "由此可見，太陽能是一種既清潔又取之不盡的理想能源。"
+                ],
+                correctSentenceIndex: 2,
+                hintSentence: "推理小錦囊：前兩句分別說明它「不會污染空氣」和「源源不絕」。快看看最後一句開頭的「由此可見」，它把這兩個優點總結在一起了！",
+                wordChunks: ["由此可見，", "太陽能", "是一種既清潔又取之不盡的", "理想能源。"],
+                correctWordIndex: 1,
+                hintSubject: "推理小錦囊：「由此可見」後面介紹哪一種既清潔又取之不盡的能源呢？",
+                explanation: "恭喜完成終極關卡！這段先分述環保與源源不絕的優點，最後（段末）用「由此可見」總結出「太陽能」是理想能源。"
+            }
+        ];
+
+        // 預設龍虎榜名單（讓學生有同儕競賽目標）
+        const DEFAULT_LEADERBOARD = [
+            { name: "4A 陳梓軒", errors: 0, time: 45, isCurrent: false },
+            { name: "4B 李嘉欣", errors: 0, time: 58, isCurrent: false },
+            { name: "4C 張偉明", errors: 1, time: 52, isCurrent: false },
+            { name: "4A 黃詩雅", errors: 1, time: 66, isCurrent: false },
+            { name: "4D 林子健", errors: 2, time: 75, isCurrent: false }
+        ];
+
+        // 遊戲狀態變數
+        let currentLevel = 0;
+        let currentStep = 1; // 1 = 找中心句, 2 = 找說明對象
+        let errors = 0;
+        let seconds = 0;
+        let timerInterval = null;
+        let soundEnabled = true;
+        let synth = null;
+
+        // 初始化音效引擎 (Tone.js)
+        function initAudio() {
+            if (!synth) {
+                synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = -8;
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (Tone.context.state !== 'running') {
+                    Tone.context.resume();
+                }
+                const now = Tone.now();
+                if (type === 'step1') {
+                    synth.triggerAttackRelease(["C5", "E5"], "16n", now);
+                } else if (type === 'winLevel') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "8n", now);
+                } else if (type === 'error') {
+                    synth.triggerAttackRelease(["G3", "F#3"], "8n", now);
+                } else if (type === 'fanfare') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "4n", now);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            icon.className = soundEnabled ? "fa-solid fa-volume-high" : "fa-solid fa-volume-xmark text-rose-300";
+        }
+
+        function toggleTipsModal(show) {
+            document.getElementById('tips-modal').classList.toggle('hidden', !show);
+        }
+
+        // 切換畫面
+        function switchScreen(screenId) {
+            ['screen-start', 'screen-game', 'screen-result', 'screen-leaderboard'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 開始遊戲
+        function startGame() {
+            initAudio();
+            currentLevel = 0;
+            errors = 0;
+            seconds = 0;
+            updateHUD();
+
+            document.getElementById('hud-bar').classList.remove('hidden');
+            switchScreen('screen-game');
+
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                seconds++;
+                document.getElementById('hud-timer').textContent = `${seconds}秒`;
+            }, 1000);
+
+            loadLevel(0);
+        }
+
+        // 更新頂部儀表板與進度條
+        function updateHUD() {
+            document.getElementById('hud-level').textContent = `${currentLevel + 1} / ${QUESTIONS.length}`;
+            document.getElementById('hud-timer').textContent = `${seconds}秒`;
+            document.getElementById('hud-errors').textContent = errors;
+
+            const progressPercent = (currentLevel / QUESTIONS.length) * 100;
+            document.getElementById('progress-bar').style.width = `${Math.max(12, progressPercent)}%`;
+            document.getElementById('progress-text').textContent = `${currentLevel + 1}/${QUESTIONS.length}`;
+        }
+
+        // 載入指定關卡
+        function loadLevel(index) {
+            currentLevel = index;
+            currentStep = 1;
+            updateHUD();
+
+            const q = QUESTIONS[index];
+
+            // 1. 填充上方「線索檔案夾（完整段落）」
+            document.getElementById('q-difficulty').textContent = q.difficulty;
+            document.getElementById('q-topic').innerHTML = `<i class="fa-solid fa-tag"></i> 主題：${q.topic}`;
+            document.getElementById('full-paragraph-text').textContent = q.fullText;
+
+            // 2. 重置步驟徽章樣式
+            const step1Pill = document.getElementById('step1-pill');
+            const step2Pill = document.getElementById('step2-pill');
+            step1Pill.className = "px-3 py-1 rounded-xl bg-emerald-400 text-slate-900 border-2 border-slate-800 shadow-sm";
+            step2Pill.className = "px-3 py-1 rounded-xl bg-slate-100 text-slate-400 border-2 border-slate-200";
+
+            // 隱藏步驟二與回饋框
+            document.getElementById('step2-area').classList.add('hidden');
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('next-level-btn').classList.add('hidden');
+
+            // 3. 填充下方「偵探推理區」的分拆句子選項
+            const sentencesContainer = document.getElementById('sentences-container');
+            sentencesContainer.innerHTML = '';
+
+            const labels = ["句 ①", "句 ②", "句 ③", "句 ④"];
+            q.sentences.forEach((sentenceText, sIdx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'sentence-option w-full text-left p-3.5 sm:p-4 text-base sm:text-lg font-bold text-slate-800 leading-relaxed flex items-start gap-3';
+                btn.innerHTML = `
+                    <span class="bg-amber-300 text-slate-900 font-black text-xs px-2.5 py-1 rounded-lg border-2 border-slate-800 shrink-0 mt-0.5">${labels[sIdx] || (sIdx + 1)}</span>
+                    <span>${sentenceText}</span>
+                `;
+                btn.onclick = () => handleSentenceClick(sIdx, btn);
+                sentencesContainer.appendChild(btn);
+            });
+        }
+
+        // 處理第一步：點選中心句
+        function handleSentenceClick(selectedIndex, btnElement) {
+            if (currentStep !== 1) return;
+            const q = QUESTIONS[currentLevel];
+
+            if (selectedIndex === q.correctSentenceIndex) {
+                // 答對中心句！
+                playSound('step1');
+                currentStep = 2;
+
+                // 高亮上方完整段落中的中心句（幫助學生建立整體與局部的對應視覺）
+                highlightCentralSentenceInFullText(q);
+
+                // 鎖定句子按鈕並標示正確
+                const allBtns = document.querySelectorAll('#sentences-container button');
+                allBtns.forEach((b, idx) => {
+                    b.disabled = true;
+                    if (idx === selectedIndex) {
+                        b.className = 'w-full text-left p-3.5 sm:p-4 text-base sm:text-lg font-black text-emerald-950 bg-emerald-100 border-3 border-emerald-600 rounded-2xl shadow-sm flex items-start gap-3 animate-pop';
+                        b.querySelector('span:first-child').className = 'bg-emerald-500 text-white font-black text-xs px-2.5 py-1 rounded-lg border-2 border-slate-800 shrink-0 mt-0.5';
+                    } else {
+                        b.classList.add('opacity-45');
+                    }
+                });
+
+                // 更新步驟指示器
+                document.getElementById('step1-pill').className = "px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800 border-2 border-emerald-400";
+                document.getElementById('step2-pill').className = "px-3 py-1 rounded-xl bg-sky-400 text-slate-900 border-2 border-slate-800 shadow-sm";
+
+                // 顯示鼓勵回饋並展開第二步
+                showFeedback(
+                    'success',
+                    '破案線索 +1！找對中心句了！',
+                    '你成功鎖定了概括全段的中心句！現在請完成第二步，從中心句中點選出「主要說明對象」。',
+                    false
+                );
+
+                renderStep2Words(q);
+            } else {
+                // 答錯中心句
+                playSound('error');
+                errors++;
+                updateHUD();
+
+                btnElement.classList.remove('animate-shake');
+                void btnElement.offsetWidth;
+                btnElement.classList.add('animate-shake');
+
+                showFeedback(
+                    'error',
+                    '小偵探，再細心推理一下！',
+                    q.hintSentence,
+                    false
+                );
+            }
+        }
+
+        // 在上方完整段落中高亮顯示已找出的中心句
+        function highlightCentralSentenceInFullText(q) {
+            const fullEl = document.getElementById('full-paragraph-text');
+            const htmlParts = q.sentences.map((s, idx) => {
+                if (idx === q.correctSentenceIndex) {
+                    return `<mark class="bg-amber-300/90 text-slate-900 px-1.5 py-0.5 rounded-lg border-b-3 border-emerald-600">${s}</mark>`;
+                }
+                return s;
+            });
+            fullEl.innerHTML = htmlParts.join('');
+        }
+
+        // 渲染第二步：中心句拆分成詞語方塊
+        function renderStep2Words(q) {
+            const step2Area = document.getElementById('step2-area');
+            document.getElementById('locked-central-sentence').textContent = q.sentences[q.correctSentenceIndex];
+
+            const wordsContainer = document.getElementById('words-container');
+            wordsContainer.innerHTML = '';
+
+            q.wordChunks.forEach((chunk, wIdx) => {
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'word-chip px-5 py-3 text-lg sm:text-xl font-black text-sky-950';
+                chip.textContent = chunk;
+                chip.onclick = () => handleWordClick(wIdx, chip);
+                wordsContainer.appendChild(chip);
+            });
+
+            step2Area.classList.remove('hidden');
+            step2Area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // 處理第二步：點選主要說明對象
+        function handleWordClick(selectedWordIdx, chipElement) {
+            if (currentStep !== 2) return;
+            const q = QUESTIONS[currentLevel];
+
+            if (selectedWordIdx === q.correctWordIndex) {
+                // 完全破關！
+                playSound('winLevel');
+                currentStep = 3;
+
+                const allChips = document.querySelectorAll('#words-container button');
+                allChips.forEach((c, idx) => {
+                    c.disabled = true;
+                    if (idx === selectedWordIdx) {
+                        c.className = 'px-5 py-3 rounded-2xl text-lg sm:text-xl font-black bg-emerald-400 text-slate-900 border-3 border-slate-800 shadow-md scale-105 transition';
+                    } else {
+                        c.classList.add('opacity-40');
+                    }
+                });
+
+                // 更新進度條
+                const progressPercent = ((currentLevel + 1) / QUESTIONS.length) * 100;
+                document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+                const isLast = currentLevel === QUESTIONS.length - 1;
+                const nextBtn = document.getElementById('next-level-btn');
+                nextBtn.querySelector('span').textContent = isLast ? '查看破案總成績' : '進入下一關';
+
+                showFeedback(
+                    'complete',
+                    '賓果！完全破解本關密碼！',
+                    q.explanation,
+                    true
+                );
+            } else {
+                // 答錯說明對象
+                playSound('error');
+                errors++;
+                updateHUD();
+
+                chipElement.classList.remove('animate-shake');
+                void chipElement.offsetWidth;
+                chipElement.classList.add('animate-shake');
+
+                showFeedback(
+                    'error',
+                    '差一點點就破案了！',
+                    q.hintSubject,
+                    false
+                );
+            }
+        }
+
+        // 顯示小偵探回饋提示框
+        function showFeedback(type, title, text, showNextBtn) {
+            const box = document.getElementById('feedback-box');
+            const avatar = document.getElementById('feedback-avatar');
+            const titleEl = document.getElementById('feedback-title');
+            const textEl = document.getElementById('feedback-text');
+            const nextBtn = document.getElementById('next-level-btn');
+
+            box.classList.remove('hidden', 'bg-rose-50', 'border-rose-500', 'text-rose-950', 'bg-sky-50', 'border-sky-500', 'text-sky-950', 'bg-emerald-50', 'border-emerald-600', 'text-emerald-950');
+            avatar.className = 'w-14 h-14 rounded-2xl border-2 border-slate-800 flex items-center justify-center text-3xl shrink-0 shadow-sm';
+
+            if (type === 'error') {
+                box.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-950');
+                avatar.classList.add('bg-amber-300');
+                avatar.innerHTML = '🕵️‍♂️';
+            } else if (type === 'success') {
+                box.classList.add('bg-sky-50', 'border-sky-500', 'text-sky-950');
+                avatar.classList.add('bg-sky-300');
+                avatar.innerHTML = '👍';
+            } else {
+                box.classList.add('bg-emerald-50', 'border-emerald-600', 'text-emerald-950');
+                avatar.classList.add('bg-emerald-300');
+                avatar.innerHTML = '🎉';
+            }
+
+            titleEl.textContent = title;
+            textEl.textContent = text;
+            nextBtn.classList.toggle('hidden', !showNextBtn);
+        }
+
+        // 下一關或結算
+        function nextLevel() {
+            if (currentLevel < QUESTIONS.length - 1) {
+                loadLevel(currentLevel + 1);
+            } else {
+                finishGame();
+            }
+        }
+
+        // 遊戲通關結算
+        function finishGame() {
+            clearInterval(timerInterval);
+            playSound('fanfare');
+            document.getElementById('hud-bar').classList.add('hidden');
+            switchScreen('screen-result');
+
+            document.getElementById('final-time').textContent = `${seconds} 秒`;
+            document.getElementById('final-errors').textContent = `${errors} 次`;
+
+            const gradeBadge = document.getElementById('grade-badge');
+            const commentEl = document.getElementById('teacher-comment');
+
+            if (errors === 0) {
+                gradeBadge.textContent = "破案評級：神級小偵探（甲級滿分）";
+                commentEl.textContent = "太驚人了！零失誤全破！你已經完全掌握段首與段末中心句的尋找秘訣！";
+            } else if (errors <= 2) {
+                gradeBadge.textContent = "破案評級：金牌小偵探（甲－表現）";
+                commentEl.textContent = "表現非常出色！你能冷靜閱讀完整段落，準確找出中心句與說明對象！";
+            } else {
+                gradeBadge.textContent = "破案評級：見習小偵探（乙＋表現）";
+                commentEl.textContent = "恭喜你順利完成挑戰！多留意「例如」、「因此」、「由此可見」等提示詞，下次一定更厲害！";
+            }
+
+            document.getElementById('player-class').value = '';
+            document.getElementById('player-name').value = '';
+            document.getElementById('name-error').classList.add('hidden');
+        }
+
+        // 讀取與儲存排行榜 (localStorage)
+        function getLeaderboardData() {
+            try {
+                const saved = localStorage.getItem('p4_chinese_detective_v2');
+                if (saved) {
+                    return JSON.parse(saved);
+                }
+            } catch (e) {}
+            return [...DEFAULT_LEADERBOARD];
+        }
+
+        function saveLeaderboardData(list) {
+            try {
+                const cleanList = list.map(item => ({
+                    name: item.name,
+                    errors: item.errors,
+                    time: item.time
+                }));
+                localStorage.setItem('p4_chinese_detective_v2', JSON.stringify(cleanList));
+            } catch (e) {}
+        }
+
+        // 提交成績並排序
+        function submitScore() {
+            const classVal = document.getElementById('player-class').value.trim().toUpperCase();
+            const nameVal = document.getElementById('player-name').value.trim();
+            const errorMsg = document.getElementById('name-error');
+
+            if (!nameVal) {
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+            errorMsg.classList.add('hidden');
+
+            const fullDisplayName = classVal ? `${classVal} ${nameVal}` : nameVal;
+
+            const board = getLeaderboardData();
+            board.forEach(item => item.isCurrent = false);
+
+            board.push({
+                name: fullDisplayName,
+                errors: errors,
+                time: seconds,
+                isCurrent: true
+            });
+
+            // 排序規則：錯誤次數越少排名越高；錯誤相同則時間越短越高
+            board.sort((a, b) => {
+                if (a.errors !== b.errors) {
+                    return a.errors - b.errors;
+                }
+                return a.time - b.time;
+            });
+
+            const topBoard = board.slice(0, 15);
+            saveLeaderboardData(topBoard);
+            renderLeaderboard(topBoard);
+            switchScreen('screen-leaderboard');
+        }
+
+        // 直接查看排行榜
+        function showLeaderboardOnly() {
+            const board = getLeaderboardData();
+            board.sort((a, b) => (a.errors !== b.errors ? a.errors - b.errors : a.time - b.time));
+            renderLeaderboard(board);
+            switchScreen('screen-leaderboard');
+        }
+
+        // 渲染排行榜表格
+        function renderLeaderboard(board) {
+            const tbody = document.getElementById('leaderboard-body');
+            tbody.innerHTML = '';
+
+            board.forEach((entry, index) => {
+                const rank = index + 1;
+                let rankDisplay = `<span class="font-black text-slate-600">${rank}</span>`;
+                if (rank === 1) rankDisplay = `<span class="text-2xl" title="冠軍">🥇</span>`;
+                if (rank === 2) rankDisplay = `<span class="text-2xl" title="亞軍">🥈</span>`;
+                if (rank === 3) rankDisplay = `<span class="text-2xl" title="季軍">🥉</span>`;
+
+                const tr = document.createElement('tr');
+                if (entry.isCurrent) {
+                    tr.className = 'bg-amber-200/80 font-black text-slate-900';
+                } else {
+                    tr.className = index % 2 === 0 ? 'bg-white' : 'bg-sky-50/50';
+                }
+
+                tr.innerHTML = `
+                    <td class="py-3 px-3 sm:px-4 text-center">${rankDisplay}</td>
+                    <td class="py-3 px-3 sm:px-4">
+                        ${escapeHTML(entry.name)}
+                        ${entry.isCurrent ? '<span class="ml-2 bg-emerald-500 text-white text-xs px-2 py-0.5 rounded-lg border border-slate-800">你的成績</span>' : ''}
+                    </td>
+                    <td class="py-3 px-3 sm:px-4 text-center">
+                        <span class="${entry.errors === 0 ? 'text-emerald-700 font-black' : 'text-rose-600 font-black'}">${entry.errors} 次</span>
+                    </td>
+                    <td class="py-3 px-3 sm:px-4 text-center text-sky-800 font-black">${entry.time} 秒</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        function resetToStart() {
+            document.getElementById('hud-bar').classList.add('hidden');
+            switchScreen('screen-start');
+        }
+    </script>
+</body>
+</html>
